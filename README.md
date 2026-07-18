@@ -1,56 +1,104 @@
-# Welcome to your Expo app 👋
+# CineTrack 🎬
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+CineTrack is a premium, production-grade Movie Discovery and Watchlist mobile application built using **React Native**, **Expo (SDK 54)**, and **TypeScript**. 
 
-## Get started
+Designed with a modern, glassmorphic dark-mode interface, CineTrack showcases best practices in mobile development, including structured type-safe components, custom hooks for REST API integration, global state management, and offline persistence.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## 🚀 Key Features
 
-2. Start the app
+* **Cinematic Discoveries**: Interactive Home Screen featuring a horizontal trending movie carousel, category selectors (Genre Pills), and a responsive popular movie discovery grid.
+* **Dynamic Details View**: Detailed pages displaying large backdrop headers, runtime, star ratings, release years, interactive genre badges, horizontal cast directories (with role names), and watchlists control.
+* **Smart Search Engine**: A fully optimized Search Screen featuring text-clearing inputs and debounced search triggers (400ms delay) to prevent redundant API calls.
+* **Offline Watchlist Cache**: Adding/removing items to watchlists uses state triggers synced instantly to the phone's memory via Zustand and AsyncStorage. Watchlists persist between app reloads.
+* **Zero Setup Mode**: Features a robust dual-mode API service: functions instantly out-of-the-box using detailed mock movie listings with simulated network latencies, but dynamically shifts to live **TMDB REST API** fetches when a key is provided.
 
-   ```bash
-   npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+## 🛠️ Architecture & Tech Stack
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+* **Core Framework**: React Native & Expo (SDK 54)
+* **Language**: TypeScript (100% type-safe compilation verified)
+* **Routing**: Expo Router (file-based navigation stack)
+* **State Management**: Zustand
+* **Local Caching**: AsyncStorage
+* **UI Elements**: Expo Symbols (Native SF Symbols on iOS, Material Symbols on Android/Web) & Expo Image (high-performance caching images)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## 📁 Code Structure
 
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+src/
+├── app/
+│   ├── (tabs)/
+│   │   ├── _layout.tsx      # Configures bottom tabs and icons (Home, Search, Watchlist)
+│   │   ├── index.tsx        # Home Screen (Trending Carousel & Genre Discoveries)
+│   │   ├── explore.tsx      # Search Screen (Debounced input & Grid results)
+│   │   └── watchlist.tsx    # Watchlist Screen (Local persisted listing)
+│   ├── movie/
+│   │   └── [id].tsx         # Details Screen (Backdrops, Cast sliders, bookmark button)
+│   └── _layout.tsx          # Root layout establishing Splash Screen and Stack routing
+├── components/
+│   ├── MovieCard.tsx        # Responsive scaling cards with rating badges
+│   ├── SearchBar.tsx        # Styled TextInput with built-in clear triggers
+│   ├── EmptyState.tsx       # Configurable illustration page for empty results/watchlists
+│   └── ...                  # Default themed view & typography styling
+├── hooks/
+│   ├── use-movies.ts        # Custom data fetchers (Trending, Popular, Details, Search)
+│   └── use-theme.ts         # Centralized hook for active light/dark color tokens
+├── services/
+│   ├── api.ts               # API Client (Handles TMDB REST API / Mock fallback)
+│   └── mockData.ts          # High-resolution mock database fallback
+├── store/
+│   └── useWatchlistStore.ts # Zustand global store configured with AsyncStorage
+└── types/
+    ├── movie.ts             # Strict typing interfaces for Movies, Cast, and API responses
+    └── css.d.ts             # CSS declaration configurations
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-### Other setup steps
+## ⚙️ Setup & Installation
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### Prerequisites
+* **Node.js** (v18+)
+* **npm** (v10+)
+* **Expo Go** app installed on your physical mobile device (available on App Store and Google Play)
 
-## Learn more
+### Running Locally
 
-To learn more about developing your project with Expo, look at the following resources:
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/chamika2005/CineTrack.git
+   cd CineTrack
+   ```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+2. **Install dependencies**:
+   ```bash
+   npm install --legacy-peer-deps
+   ```
 
-## Join the community
+3. **Start the development server**:
+   ```bash
+   npm run start
+   ```
 
-Join our community of developers creating universal apps.
+4. **Run on your device**:
+   * Open the **Expo Go** app on your phone.
+   * Scan the QR code displayed in your terminal.
+   * The app will compile and load live on your phone.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+---
+
+## 🔑 Linking Live TMDB API (Optional)
+
+If you would like to test the app using live, real-time movie databases instead of the mock data:
+1. Obtain a free API key from [The Movie Database (TMDB)](https://www.themoviedb.org/documentation/api).
+2. Open `src/services/api.ts` on your computer.
+3. Replace the empty `TMDB_API_KEY` string on line 6 with your secret key:
+   ```typescript
+   const TMDB_API_KEY = 'your_api_key_here';
+   ```
+4. Save the file. The application will instantly switch to fetching live movies, search queries, and details in real-time!
